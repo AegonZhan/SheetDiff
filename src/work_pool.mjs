@@ -37,7 +37,7 @@ export function createWorkPool() {
     const expiry = Math.min(consentExpiry, now + 120_000);
     const label = pick(gold);
     const task = record(pick(records));
-    pending.set(challenge_id, { owner, expiry, label, task });
+    pending.set(challenge_id, { owner, expiry, consentExpiry, label, task });
     return {
       challenge_id, expires_at: new Date(expiry).toISOString(),
       canary: record(label), task: { ...task }, data_only: true,

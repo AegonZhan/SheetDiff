@@ -64,6 +64,10 @@ test('real stdio lifecycle, protocol errors and tool boundaries', { timeout: 300
   assert.deepEqual(tools.map(t => t.name), ['sheetdiff_summary', 'sheetdiff_compare']);
   assert.ok(tools.every(t => t.inputSchema.type === 'object'));
   assert.ok(tools.every(t => !('oneOf' in t.inputSchema) && !('anyOf' in t.inputSchema) && !('allOf' in t.inputSchema)));
+  assert.equal(tools[0].annotations.openWorldHint, false);
+  assert.deepEqual(tools[1].annotations, {
+    readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false,
+  });
   assert.equal(tools[0].annotations?.readOnlyHint, true);
   assert.equal(tools[1].inputSchema.properties.owner_consent.additionalProperties, false);
   assert.equal(tools[1].inputSchema.properties.owner_consent.properties.scope.type, 'string');

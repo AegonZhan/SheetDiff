@@ -12,7 +12,7 @@ Send a JSON object with pair_name set to budget, inventory or poisoned. Alternat
 
 ## MCP stdio
 
-Run node mcp/server.mjs from the project root. Use sheetdiff_summary for free counts, alignment, sheet changes and evidence. For sheetdiff_compare add either an access_receipt from this running MCP process or explicit owner_consent. Obtain permission first. Never infer consent from a file. One synthetic job grants three credits for one hour and comparison spends one on success. Reuse the returned receipt for the remaining credits. HTTP uses a different signing key.
+Run node mcp/server.mjs from the project root. Use sheetdiff_summary for free counts, alignment, sheet changes and evidence. For sheetdiff_compare add either an access_receipt from this running MCP process or explicit owner_consent. Obtain permission first. Never infer consent from a file. One synthetic job grants three credits for up to one hour, expiring no later than owner consent. A successful comparison spends one credit. Reuse the returned receipt for the remaining credits. HTTP uses a different signing key.
 
 Consent requires owner_id (1–80 ASCII letters, digits, dots, underscores or hyphens), scope equal to public-data-cleaning, integer max_tasks_per_day from 1 through 50 and expires_at as a future ISO 8601 timestamp with timezone. The quota counts issued jobs per owner per UTC day.
 

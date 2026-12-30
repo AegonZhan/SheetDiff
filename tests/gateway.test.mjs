@@ -222,3 +222,16 @@ test('isolated worker is killed on stdout overflow or the ten-second deadline', 
   await assert.rejects(compare({},false,undefined,script),{status:504});
   assert.ok(Date.now()-start >= 9900);
 });
+
+test('receipt outlives the challenge but never the owner consent', () => {
+  let now = Date.now();
+  const auth = createAuth(() => now);
+  const expires_at = new Date(now + 180000).toISOString();
+  const header = makeConsent('short', { expires_at });
+  const grant = auth.submit(solveWork(auth.challenge(header)));
+  assert.equal(grant.expires_at, expires_at);
+  now += 179999;
+  assert.ok(auth.valid(grant.receipt));
+  now++;
+  assert.equal(auth.spend(grant.receipt), false);
+});

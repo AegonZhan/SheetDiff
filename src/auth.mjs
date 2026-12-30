@@ -92,7 +92,7 @@ export function createAuth(clock = Date.now) {
     for (const [token, grant] of receipts) {
       if (grant.expiry <= now) receipts.delete(token);
     }
-    const expiry = now + 3_600_000;
+    const expiry = Math.min(job.consentExpiry, now + 3_600_000);
     const credits = 3;
     const expires_at = new Date(expiry).toISOString();
     const payload = Buffer.from(JSON.stringify({
