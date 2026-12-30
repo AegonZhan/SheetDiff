@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>SheetDiff</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <img src="/mark.svg" width="32" height="32" alt=""><strong>SheetDiff</strong>
+  <span class="local" data-t="local"></span><button id="lang">中文</button>
+</div></header>
+<main>
+  <div class="intro">
+    <small>01 / 02 &nbsp; · &nbsp; XLSX + CSV</small>
+    <h1 data-t="title"></h1><p data-t="subtitle"></p>
+  </div>
+  <section>
+    <div class="options">
+      <label><span data-t="source"></span><select id="pair">
+        <option value="budget" data-t="budget"></option>
+        <option value="inventory" data-t="inventory"></option>
+        <option value="poisoned" data-t="poisoned"></option>
+        <option value="upload" data-t="upload"></option>
+      </select></label>
+      <label><span data-t="key"></span><input id="key" maxlength="128"></label>
+    </div>
+    <div id="uploads" class="options" hidden>
+      <label><span data-t="before"></span><input id="before" type="file" accept=".csv,.xlsx"></label>
+      <label><span data-t="after"></span><input id="after" type="file" accept=".csv,.xlsx"></label>
+    </div>
+    <div class="actions"><button id="summary" data-t="summary"></button><button class="primary" id="full" data-t="full"></button>
+      <span id="status" role="status"></span></div>
+    <div id="gate" hidden>
+      <h2 data-t="gate"></h2>
+      <p data-t="sandbox"></p>
+      <label class="check"><input id="consent" type="checkbox"><span data-t="consent"></span></label>
+      <div class="actions"><button id="work" data-t="work"></button>
+        <button id="voucher" class="primary" data-t="voucher"></button></div>
+    </div>
+  </section>
+  <section id="result" hidden>
+    <div class="heading"><h2 id="report"></h2><button id="download" data-t="download"></button></div>
+    <p id="alert" role="alert"></p>
+    <div id="stats"></div>
+    <p id="alignment"></p><p id="sheets"></p>
+    <div id="detail" tabindex="0"><table><thead><tr id="cols"></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="hash" id="hash"></p>
+  </section>
+  <footer><span data-t="safety"></span><a href="/SKILL.md">SKILL.md ↗</a></footer>
+</main>
+</body>
+</html>
