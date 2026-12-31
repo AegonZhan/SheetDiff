@@ -1,5 +1,5 @@
 FROM node:24-slim
-LABEL io.modelcontextprotocol.server.name="io.github.aegonzhan/sheetdiff"
+LABEL io.modelcontextprotocol.server.name="io.github.AegonZhan/sheetdiff"
 
 WORKDIR /app
 

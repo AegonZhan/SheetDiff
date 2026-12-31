@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.aegonzhan/sheetdiff",
+  "name": "io.github.AegonZhan/sheetdiff",
   "title": "SheetDiff",
   "description": "Compare XLSX and CSV files offline to find moved rows, cell edits and formula changes.",
   "version": "1.0.0",
