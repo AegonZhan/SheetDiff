@@ -1,10 +1,46 @@
 {
-  "name": "sheetdiff",
-  "version": "0.1.0",
-  "private": true,
+  "name": "@aegonzhan/sheetdiff",
+  "version": "1.0.0",
+  "description": "Compare XLSX and CSV files offline to find moved rows, cell edits and formula changes.",
+  "license": "MIT",
   "type": "module",
-  "engines": {"node": ">=24"},
-  "bin": {"sheetdiff-agent": "bin/sheetdiff-agent.mjs"},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AegonZhan/SheetDiff.git"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "mcpName": "io.github.aegonzhan/sheetdiff",
+  "bin": {
+    "sheetdiff-mcp": "mcp/server.mjs"
+  },
+  "files": [
+    "mcp/",
+    "src/",
+    "bin/",
+    "engine/",
+    "samples/",
+    "web/",
+    "requirements.txt",
+    "SKILL.md",
+    "llms.txt",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "glama.json",
+    "server.json"
+  ],
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ai-agent",
+    "xlsx",
+    "csv",
+    "spreadsheet",
+    "diff"
+  ],
   "scripts": {
     "start": "node src/server.mjs",
     "mcp": "node mcp/server.mjs",

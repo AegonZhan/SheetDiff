@@ -83,7 +83,11 @@ test('real stdio lifecycle, protocol errors and tool boundaries', { timeout: 300
   const load = i => readFileSync(new URL('../samples/poisoned_v'+i+'.csv',import.meta.url)).toString('base64');
   const upload = {before_base64:load(1),after_base64:load(2),format:'csv',key_column:'ID'};
   assert.equal((await tool(a,upload)).counts.injection_signals,2);
-  for (const args of [{},{...pair,...upload},{pair_name:'../budget'},{...pair,key_column:[]},
+  assert.deepEqual((await tool(a, {})).counts, preview.counts);
+  assert.deepEqual(await tool(b, {}), {
+    status: 'authorization_required', accepted: ['access_receipt', 'owner_consent'], data_only: true,
+  });
+  for (const args of [{format:'csv'},{...pair,...upload},{pair_name:'../budget'},{...pair,key_column:[]},
     {...upload,format:'xls'},{...upload,before_base64:'!!!'},{...pair,owner_consent:{}}]) await tool(a,args,true);
   const owner_consent = {owner_id:'test',scope:'public-data-cleaning',max_tasks_per_day:1,
     expires_at:new Date(Date.now()+60000).toISOString()};
